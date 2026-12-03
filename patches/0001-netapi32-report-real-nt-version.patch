@@ -1,0 +1,22 @@
+diff --git a/dlls/netapi32/netapi32.c b/dlls/netapi32/netapi32.c
+index f58647b..e354c3c 100644
+--- a/dlls/netapi32/netapi32.c
++++ b/dlls/netapi32/netapi32.c
+@@ -975,7 +975,7 @@ NET_API_STATUS WINAPI NetWkstaGetInfo( LMSTR servername, DWORD level,
+                 {
+                     /* INFO_100 and INFO_101 structures are subsets of INFO_102 */
+                     PWKSTA_INFO_102 info = (PWKSTA_INFO_102)*bufptr;
+-                    OSVERSIONINFOW verInfo;
++                    RTL_OSVERSIONINFOEXW verInfo;
+ 
+                     info->wki102_platform_id = PLATFORM_ID_NT;
+                     info->wki102_computername = (LMSTR)(*bufptr +
+@@ -989,7 +989,7 @@ NET_API_STATUS WINAPI NetWkstaGetInfo( LMSTR servername, DWORD level,
+                     memcpy(info->wki102_lanroot, lanroot, sizeof(lanroot));
+                     memset(&verInfo, 0, sizeof(verInfo));
+                     verInfo.dwOSVersionInfoSize = sizeof(verInfo);
+-                    GetVersionExW(&verInfo);
++                    RtlGetVersion(&verInfo);
+                     info->wki102_ver_major = verInfo.dwMajorVersion;
+                     info->wki102_ver_minor = verInfo.dwMinorVersion;
+                     info->wki102_logged_on_users = 1;

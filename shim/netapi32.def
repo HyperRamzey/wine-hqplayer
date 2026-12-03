@@ -1,0 +1,7 @@
+LIBRARY netapi32.dll
+EXPORTS
+    NetApiBufferAllocate
+    NetApiBufferFree
+    NetShareEnum
+    NetWkstaGetInfo
+    NetWkstaUserGetInfo

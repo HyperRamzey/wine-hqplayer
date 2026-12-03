@@ -1,0 +1,5 @@
+# same prefix, native shim loaded for qver.exe via AppDefaults override
+$ WINEPREFIX=pfx-stock WINEDEBUG=-all wine qver.exe
+NetWkstaGetInfo status=0
+ver_major=10 ver_minor=0
+exit=0

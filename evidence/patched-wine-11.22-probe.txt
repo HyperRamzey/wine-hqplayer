@@ -1,0 +1,28 @@
+# patched Wine 11.22 (this repo's patch), fresh prefix, builtin netapi32
+$ WINEPREFIX=pfx-patched WINEDEBUG=-all wine-hqplayer/tools/wine/wine qver.exe
+wine: created the configuration directory '/home/sanjxz/hqver/pfx-patched'
+pci id for fd 34: 10de:2f04, driver (null)
+pci id for fd 35: 10de:2f04, driver (null)
+MESA-EGL: warning: pci id for fd 33: 10de:2f04, driver (null)
+pci id for fd 34: 10de:2f04, driver (null)
+pci id for fd 35: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+pci id for fd 34: 10de:2f04, driver (null)
+MESA-EGL: warning: pci id for fd 33: 10de:2f04, driver (null)
+pci id for fd 35: 10de:2f04, driver (null)
+pci id for fd 34: 10de:2f04, driver (null)
+MESA-EGL: warning: pci id for fd 33: 10de:2f04, driver (null)
+pci id for fd 35: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 33: 10de:2f04, driver (null)
+pci id for fd 34: 10de:2f04, driver (null)
+pci id for fd 35: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 33: 10de:2f04, driver (null)
+pci id for fd 34: 10de:2f04, driver (null)
+pci id for fd 35: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 33: 10de:2f04, driver (null)
+NetWkstaGetInfo status=0
+ver_major=10 ver_minor=0
+exit=0

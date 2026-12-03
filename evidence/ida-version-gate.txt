@@ -1,0 +1,68 @@
+HQPlayer4Pro.exe — IDA Pro 9.4 / Hex-Rays
+Captured 2026-12-03 from HQPlayer4Pro.exe.i64 (imagebase 0x140000000)
+
+The application never calls GetVersionEx. It reads the LAN Manager
+workstation version out of NetWkstaGetInfo level 102 and rejects
+major < 10.
+
+Import:
+  0x14108C790  __imp_NetWkstaGetInfo
+  0x140C18C50  thunk: NetWkstaGetInfo(...) -> __imp_NetWkstaGetInfo(...)
+
+--------------------------------------------------------------------------
+Version read, 0x140C12B40 (referenced from 0x14003E5A0, 0x14003FCF0 and
+0x140041440 — three engine-variant copies of the same startup routine):
+--------------------------------------------------------------------------
+__int64 __fastcall sub_140C12B40(_DWORD *a1, _DWORD *a2)
+{
+  LPBYTE v5; // rcx
+  LPBYTE bufptr; // [rsp+30h] [rbp+8h] BYREF
+
+  *a1 = 0;
+  *a2 = 0;
+  if ( NetWkstaGetInfo(servername: nullptr, level: 0x66u, &bufptr) != 0 )
+    return 0xFFFFFFFFLL;
+  v5 = bufptr;
+  *a1 = *((_DWORD *)bufptr + 6);
+  *a2 = *((_DWORD *)v5 + 7);
+  NetApiBufferFree(Buffer: v5);
+  return 0;
+}
+
+(level 0x66 = 102 = WKSTA_INFO_102; dword 6 is wki102_ver_major at
+offset 24, dword 7 is wki102_ver_minor at offset 28.)
+
+--------------------------------------------------------------------------
+Startup gate, excerpt from 0x14003E5A0 (identical in 0x14003FCF0 and
+0x140041440):
+--------------------------------------------------------------------------
+  if ( (unsigned int)sub_140C12B40(a1: &v72, a2: v73) != 0 )
+  {
+    sub_1402C9930(a1: &unk_14157AEA8, a2: 33, a3: "GetWin32Version() failed");
+    QMetaObject::tr(a1: &qword_141563CA0, a2: &v64, a3: "Error", a4: 0, a5: -1);
+    QMetaObject::tr(a1: &qword_141563CA0, a2: &v65,
+      a3: "Failed to retrieve Windows version info!", a4: 0, a5: -1);
+    QMessageBox::critical(a1, a2: &v64, a3: &v65, a4: 1024, a5: 0);
+    sub_14003A9E0(a1: &v23, a2: "GetWin32Version()");
+    throw (clException *)&v23;
+  }
+  if ( v72 < 10 )
+  {
+    ...
+    sub_1402A5360(a1: v26, a2: "Windows version is too old: ");
+    ...
+    QMetaObject::tr(a1: &qword_141563CA0, a2: &v69, a3: "Error", a4: 0, a5: -1);
+    QMetaObject::tr(a1: &qword_141563CA0, a2: v70,
+      a3: "Windows version is too old! Windows 10 or newer required!", a4: 0, a5: -1);
+    QMessageBox::critical(a1, a2: &v69, a3: v70, a4: 1024, a5: 0);
+    sub_14003A9E0(a1: v48, a2: "iWinMajor < 10");
+    throw (clException *)v48;
+  }
+
+--------------------------------------------------------------------------
+Binary call sites (xrefs to 0x140C12B40):
+  0x14003EBA1 in sub_14003E5A0
+  0x1400402F1 in sub_14003FCF0
+  0x140041A41 in sub_140041440
+  0x141427B14 / 0x1415EB8F4 (data / vtable references)
+--------------------------------------------------------------------------

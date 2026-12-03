@@ -1,0 +1,10 @@
+# build artifacts (never commit binaries)
+/shim/netapi32.dll
+*.exe
+*.o
+*.dll
+build/
+
+# logs and local prefixes
+*.log
+/wineprefix/

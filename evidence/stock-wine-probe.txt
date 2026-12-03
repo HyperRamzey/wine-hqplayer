@@ -1,0 +1,28 @@
+# stock Wine 11.22 (unpatched master build), fresh prefix, builtin netapi32
+$ WINEPREFIX=pfx-stock WINEDEBUG=-all wine-master/tools/wine/wine qver.exe
+wine: created the configuration directory '/home/sanjxz/hqver/pfx-stock'
+pci id for fd 34: 10de:2f04, driver (null)
+pci id for fd 34: 10de:2f04, driver (null)
+pci id for fd 35: 10de:2f04, driver (null)
+pci id for fd 35: 10de:2f04, driver (null)
+MESA-EGL: warning: pci id for fd 33: 10de:2f04, driver (null)
+MESA-EGL: warning: pci id for fd 33: 10de:2f04, driver (null)
+pci id for fd 34: 10de:2f04, driver (null)
+pci id for fd 34: 10de:2f04, driver (null)
+pci id for fd 35: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+pci id for fd 35: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 33: 10de:2f04, driver (null)
+MESA-EGL: warning: pci id for fd 33: 10de:2f04, driver (null)
+pci id for fd 34: 10de:2f04, driver (null)
+pci id for fd 34: 10de:2f04, driver (null)
+pci id for fd 35: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+pci id for fd 35: 10de:2f04, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 33: 10de:2f04, driver (null)
+MESA-EGL: warning: pci id for fd 33: 10de:2f04, driver (null)
+NetWkstaGetInfo status=0
+ver_major=6 ver_minor=2
+exit=0
