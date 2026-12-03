@@ -36,7 +36,7 @@ TryExec=$RUN
 Icon=$ICON
 Terminal=false
 Categories=AudioVideo;Audio;Player;
-StartupWMClass=HQPlayer4Pro.exe
+StartupWMClass=hqplayer4pro.exe
 EOF
 chmod +x "$DEST"
 

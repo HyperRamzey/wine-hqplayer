@@ -83,6 +83,11 @@ HKCU\Software\Wine\AppDefaults\HQPlayer4Pro.exe\DllOverrides\netapi32 = native
 
 `shim/uninstall-shim.sh` removes both.
 
+The override is per application, not per Wine build: while it is installed it
+also applies when HQPlayer is started from the patched Wine tree. Both
+netapi32 implementations report 10.0, so either path works; the source patch
+is what makes the launcher independent of the shim.
+
 The exports cover every netapi32 function imported by any module that can end
 up in the HQPlayer process, verified with `pefile` over the Proton wine
 `x86_64-windows` directory and the application directory:
